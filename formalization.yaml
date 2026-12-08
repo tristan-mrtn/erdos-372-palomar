@@ -1,0 +1,194 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 372: infinitely many n with P(n) > P(n+1) > P(n+2), an elementary proof in Lean 4"
+  description: >-
+    Let P(n) denote the largest prime factor of n. This project proves in Lean 4 with Mathlib that
+    P(n) > P(n+1) > P(n+2) for infinitely many integers n, a question of Erdős and Pomerance (1978,
+    Erdős problem #372) answered by Balog (2001) with sieve methods. The formal statement is the
+    one of the Formal Conjectures repository. The proof is elementary. It works in the family
+    n = x² − 2, where n + 1 = (x − 1)(x + 1) and n + 2 = x², and reduces the theorem to a density
+    statement: for all large X, more than half of the integers x in [3, X] have a prime factor of
+    x² − 2 larger than X + 1. This statement comes from Chebyshev's argument applied to the product
+    of the x² − 2, Mertens-type estimates with explicit constants for the primes p ≡ ±1 (mod 8)
+    (through the character χ₈ and finite sums only), and a finite sieve by the Chinese remainder
+    theorem. No Maynard–Tao, Bombieri–Vinogradov or analytic L-function input is used. Whether
+    this argument already appears in the literature, in particular in Balog's paper, has not been
+    checked.
+  authors:
+    - "Tristan Martin"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tristan Martin"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11N05", "11N36"]
+
+sources:
+  - title: "On triplets with descending largest prime factors"
+    authors:
+      - "Antal Balog"
+    id: "doi:10.1556/sscmath.38.2001.1-4.3"
+    type: "paper"
+    location: "Studia Sci. Math. Hungar. 38 (2001), 45–50; https://doi.org/10.1556/sscmath.38.2001.1-4.3"
+    relationship: "independently-proves"
+    note: >-
+      Balog proved the theorem, in the stronger form that P(n) > P(n+1) > P(n+2) for ≫ √x
+      integers n ≤ x of the form n = m² − 2, with sieve methods. The formalized proof works in the
+      same family but is a different, elementary argument, and it proves only the infinitude
+      statement. It has not been compared with Balog's paper.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On the largest prime factors of n and n+1"
+    authors:
+      - "Paul Erdős"
+      - "Carl Pomerance"
+    id: "doi:10.1007/BF01818569"
+    type: "paper"
+    location: "Aequationes Math. 17 (1978), 311–321; https://doi.org/10.1007/BF01818569"
+    relationship: "background"
+    note: "Asks whether P(n) > P(n+1) > P(n+2) holds for infinitely many n."
+  - title: "Two remarks on the largest prime factors of n and n+1"
+    authors:
+      - "Sungjin Kim"
+    type: "paper"
+    location: "J. Integer Seq. 23 (2020), Article 20.10.1; https://cs.uwaterloo.ca/journals/JIS/VOL23/Kim/kim22.html"
+    relationship: "background"
+    note: >-
+      Gives a short proof of the theorem from the Maynard–Tao theorem on bounded gaps between
+      primes; the earlier Lean formalization listed under related_formalizations follows it. Not
+      used here.
+  - title: "Erdős Problem #372"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/372"
+    relationship: "background"
+    note: "Problem page recording the question of Erdős and Pomerance and Balog's solution."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/d061a3a6bc2ca2132f378996f5476aec7d0a6e3c/FormalConjectures/ErdosProblems/372.lean"
+    relationship: "builds-on"
+    note: >-
+      Challenge.lean restates Erdos372.erdos_372 of Formal Conjectures verbatim, with its
+      docstring (the file is identical at commits 599cfdf and d061a3a); there it is stated without
+      proof. Formal Conjectures defines its own Nat.maxPrimeFac
+      (FormalConjecturesForMathlib/Data/Nat/MaxPrimeFac.lean) as
+      `if n = 1 then 1 else n.primeFactorsList.getLastI`; Mathlib, which this project uses,
+      defines Nat.maxPrimeFac as `n.primeFactorsList.getLastD n`. The theorem
+      Erdos372Project.maxPrimeFac_eq_formalConjectures proves that the two agree at every n.
+  - id: "https://github.com/tristan-mrtn/erdos-372/tree/3a68a3e594f31d3bcea6d5d8136689ea82e4b925"
+    relationship: "adapts"
+    note: >-
+      The original development, by the same author, on Lean v4.33.1 and Mathlib 0df444a. It
+      imports Formal Conjectures (commit 599cfdf) and checks with type_of% that its theorem has
+      exactly the type of Erdos372.erdos_372 there. This repository ports it to Lean v4.36.0,
+      Mathlib v4.36.0 and the module system, with Mathlib's Nat.maxPrimeFac; the mathematical
+      argument and the structure of the proof are unchanged. That repository also holds a
+      step-by-step article of the proof (docs/erdos-372.pdf), numerical checks of every lemma and
+      an independent audit of the formalization (AUDIT.md).
+  - id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos372.lean"
+    relationship: "independent"
+    note: >-
+      An earlier, independent Lean formalization of the same theorem, added in August 2026, by a
+      different method: Kim's argument from the Maynard–Tao theorem. It uses its own definition of
+      P (with P(0) = 1). It is not registered on Palomar, and it was not built for this submission.
+
+status:
+  scope: >-
+    Proves Erdos372.erdos_372, the Formal Conjectures statement that the set of n with
+    P(n) > P(n+1) > P(n+2) is infinite, where P is Mathlib's Nat.maxPrimeFac, with no hypothesis.
+    Balog's quantitative bound (≫ √x solutions n ≤ x) is not formalized. The proof shows that
+    more than half of the x in [3, X] satisfy P(x² − 2) > X + 1 for every X beyond an explicit
+    but astronomically large threshold, and as written it produces one solution n ≤ X² for each
+    such X; it gives no explicit solution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "other"
+      models: ["claude-fable-5-2"]
+      framework: "Anthropic API, Message Batches"
+      tool_setup: >-
+        Proof search by prompting, at effort high, with prompts and a dossier prepared by
+        Tristan Martin. In round 1, four of the five answers proposed the elementary proof in
+        the family x² − 2 formalized here; round 2 critiqued that proof and proposed a Lean plan.
+      cost:
+        wall_time: "two batch rounds on 7 December 2026"
+        spend_usd: "19.18, including a 0.06 circuit test with claude-sonnet-5-5"
+        hardware: "API-only"
+      prompting_notes: >-
+        The statement to prove was the human-written statement of Formal Conjectures; the model
+        did not choose or change it.
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "claude.ai agent sessions and Claude Code"
+      tool_setup: >-
+        Wrote, under the direction of Tristan Martin, the Lean formalization (nine files, about
+        2,100 lines), a numerical check of every lemma, a step-by-step article of the proof and
+        the documentation, on 7 and 8 December 2026; then ported the formalization to Lean
+        v4.36.0, Mathlib v4.36.0 and the module system, and prepared this entry, in Claude Code
+        on 8 December 2026.
+      cost:
+        wall_time: "about two days"
+        spend_usd: "subscription-based"
+        hardware: "cloud agent sessions, a local Mac and GitHub Actions"
+      prompting_notes: >-
+        Every lemma was tested numerically before it was formalized. Nothing was accepted on a
+        model's word: the CI builds the project, checks the axioms and replays every declaration
+        in the Lean kernel.
+    - method: "agent"
+      models: ["claude-sonnet-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Independent audit of the original development (AUDIT.md in tristan-mrtn/erdos-372), by a
+        separate agent without access to the conversations that produced the proof.
+      cost:
+        wall_time: "one session on 8 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "a local Mac"
+  spend_usd: "19.18 in API batches, plus subscriptions"
+  notes: >-
+    Tristan Martin chose the problem, prepared the prompts, ran the API batches, directed the
+    formalization and decided what to keep. The models proposed the proof, wrote the Lean code,
+    the numerical checks and the documentation, and audited the result. The commits are in
+    Tristan Martin's name; the README and the header of each Lean file credit the AI's role.
+
+fidelity:
+  divergences: >-
+    None in the statement: Erdos372.erdos_372 is copied verbatim from Formal Conjectures. Its P
+    is Mathlib's Nat.maxPrimeFac rather than Formal Conjectures' own definition of the same name;
+    the two agree at every n (Erdos372Project.maxPrimeFac_eq_formalConjectures). Both take the
+    values P(0) = 0 and P(1) = 1, which cannot affect the statement: n = 0 and n = 1 never satisfy
+    P(n) > P(n+1) > P(n+2), and n, n + 1, n + 2 ≥ 2 otherwise.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Sonnet 5.5 (independent AI audit of the original development, AUDIT.md in tristan-mrtn/erdos-372)"
+  notes: >-
+    The proof is checked mechanically by lake build, by #print axioms (propext, Classical.choice
+    and Quot.sound only) and by a replay of every declaration in the Lean kernel with leanchecker,
+    in the CI of this repository and of the original one, and here also by Palomar's preflight
+    with Comparator. The original development was verified locally from a clean archive,
+    including a kernel replay of the whole dependency closure of the main theorem, and audited by
+    a separate AI agent, which found no defect affecting the theorem. No human expert has
+    reviewed the mathematical argument yet.
+
+alignment:
+  namespace: "Erdos372"
+  statements:
+    - source: "Erdős and Pomerance (1978), Erdős problem #372; Formal Conjectures, FormalConjectures/ErdosProblems/372.lean"
+      lean: "Erdos372.erdos_372"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact statement of Formal Conjectures, proved as Erdos372Project.erdos_372
+        (Erdos372/Density.lean) with the standard axioms only.
+
+acknowledgements: >-
+  Lean 4 and Mathlib, including Mathlib's Nat.maxPrimeFac; the statement of Erdos372.erdos_372
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0); the PalomarTemplate starter
+  repository.
