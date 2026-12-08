@@ -24,7 +24,7 @@ public import Mathlib.Data.Nat.MaxPrimeFac
 *Reference:* [erdosproblems.com/372](https://www.erdosproblems.com/372)
 
 Erdős and Pomerance (1978) asked whether the largest prime factor `P(n)` of `n` satisfies
-`P(n) > P(n + 1) > P(n + 2)` for infinitely many `n`. Balog (2001) proved it, with sieve methods.
+`P(n) > P(n + 1) > P(n + 2)` for infinitely many `n`. Balog (2001) proved it.
 
 The theorem below is the statement `Erdos372.erdos_372` of Formal Conjectures
 (`FormalConjectures/ErdosProblems/372.lean`, identical at commits `599cfdf` and `d061a3a`),
