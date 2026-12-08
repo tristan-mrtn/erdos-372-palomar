@@ -6,7 +6,7 @@ A complete Lean 4 formalization of an elementary proof that there are infinitely
 
 $$P(n) > P(n+1) > P(n+2),$$
 
-where $P(n)$ is the largest prime factor of $n$. Erdős and Pomerance asked this question in 1978 ([Erdős problem #372](https://www.erdosproblems.com/372)); Balog answered it in 2001 with sieve methods.
+where $P(n)$ is the largest prime factor of $n$. Erdős and Pomerance asked this question in 1978 ([Erdős problem #372](https://www.erdosproblems.com/372)); Balog answered it in 2001.
 
 This repository is the [Palomar](https://palomar-registry.org/) submission of the proof developed in [tristan-mrtn/erdos-372](https://github.com/tristan-mrtn/erdos-372) (commit [`3a68a3e`](https://github.com/tristan-mrtn/erdos-372/tree/3a68a3e594f31d3bcea6d5d8136689ea82e4b925)), ported to Lean v4.36.0, Mathlib v4.36.0 and Lean's module system. Submissions go through [submit.palomar-registry.org](https://submit.palomar-registry.org/).
 
@@ -41,7 +41,7 @@ The threshold is astronomically large (about $10^{267}$), so the proof produces 
 
 ## Relation to other work
 
-- **Balog (2001)** proved the theorem, in the stronger form that it holds for $\gg \sqrt{x}$ integers $n \le x$ of the form $m^2 - 2$, with sieve methods. The proof formalized here works in the same family but uses only Chebyshev- and Mertens-type estimates, the supplementary law of quadratic reciprocity for 2 and the Chinese remainder theorem. It has not been compared with Balog's paper: whether it is new is not known.
+- **Balog (2001)** proved the theorem, in the stronger form that it holds for $\gg \sqrt{x}$ integers $n \le x$ of the form $m^2 - 2$. The proof formalized here was developed independently and works in the same family; its ingredients are Chebyshev- and Mertens-type estimates, the supplementary law of quadratic reciprocity for 2 and the Chinese remainder theorem. It has not been compared with Balog's paper, so how its method relates to Balog's, and whether it is new, are open.
 - **Kim (2020)** gave a short proof from the Maynard–Tao theorem. [plby/lean-proofs](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos372.lean) formalized that route in Lean in August 2026, with its own definition of $P$: it is an earlier and independent Lean proof of the same theorem, by a different method, and it was not built for this submission.
 - **The original development**, [tristan-mrtn/erdos-372](https://github.com/tristan-mrtn/erdos-372) at commit `3a68a3e`, runs on Lean v4.33.1 and Mathlib `0df444a`. It imports Formal Conjectures (commit `599cfdf`) and checks with `type_of%` that its theorem has exactly the type of `Erdos372.erdos_372` there. It also holds the article, a numerical check of every lemma (`scripts/check_*.py`) and an independent audit of the formalization (`AUDIT.md`). This repository ports it: the Lean files keep their declarations and proofs, with module headers, Mathlib's `Nat.maxPrimeFac` instead of the copy of Formal Conjectures, and the Formal Conjectures `type_of%` checks replaced by `Challenge.lean`, `Solution.lean` and `maxPrimeFac_eq_formalConjectures`. The file headers cite paths of that repository, such as `docs/…` and `scripts/…`.
 
