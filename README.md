@@ -8,7 +8,11 @@ $$P(n) > P(n+1) > P(n+2),$$
 
 where $P(n)$ is the largest prime factor of $n$. Erdős and Pomerance asked this question in 1978 ([Erdős problem #372](https://www.erdosproblems.com/372)); Balog answered it in 2001.
 
-This repository is the [Palomar](https://palomar-registry.org/) submission of the proof developed in [tristan-mrtn/erdos-372](https://github.com/tristan-mrtn/erdos-372) (commit [`3a68a3e`](https://github.com/tristan-mrtn/erdos-372/tree/3a68a3e594f31d3bcea6d5d8136689ea82e4b925)), ported to Lean v4.36.0, Mathlib v4.36.0 and Lean's module system. Submissions go through [submit.palomar-registry.org](https://submit.palomar-registry.org/).
+## Verification & Provenance
+
+* **Merged Upstream (`google-deepmind/formal-conjectures`):** The formal statement of the conjecture was reviewed and merged into Google DeepMind's [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) repository, providing independent validation that the Lean 4 specification accurately captures the mathematical problem under Mathlib standards.
+* **Timestamped Registry Record (Palomar Registry):** Archived under the permanent identifier [`PALOMAR-2026-12-09-000012` (v1)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-09-000012&version=1).
+* **Kernel-Verified Proof:** The full proof in this repository resolves the frozen target statement (`Challenge.lean` / `Verify.lean`) with zero `sorry`s, relying strictly on Lean's three standard foundational axioms (`propext`, `Classical.choice`, `Quot.sound`), enforced in CI via axiom checking (`scripts/check_axioms.sh`) and independent kernel replay (`scripts/replay_kernel.sh`).
 
 ## Statement
 
